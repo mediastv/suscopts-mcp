@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: suscopts-mcp
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    envVars:
+      # St. Verena's church id, confirmed from the portal. Already filled in.
+      - key: SUSCOPTS_CHURCH_ID
+        value: "88"
+      # The Basic key from SUSCopts' own public starter app. Already filled in.
+      # If the diocese later gives you a different key, change it here or in Render.
+      - key: SUSCOPTS_BASIC
+        value: "c3VzY29wdHM6c3QhZ2VvcmdlfHN0IW1pbmE="
+      # These three you enter in Render yourself (never committed to the repo):
+      - key: SUSCOPTS_EMAIL
+        sync: false
+      - key: SUSCOPTS_PASSWORD
+        sync: false
+      - key: CONNECTOR_SECRET
+        sync: false
